@@ -13,20 +13,23 @@ pub const MAX_MESSAGE_LEN: usize = 2 * 1024 * 1024;
 
 /// The current network protocol version number.
 ///
-/// NU7 is active on Mainnet (activation height 3_543_405) and Testnet.
-/// ZIP 204: Mainnet minimum 170190, Testnet minimum 170180.
+/// NU8 is active on Mainnet (activation height 3_685_000) and Testnet
+/// (activation height 4_726_000).
+/// ZIP 280: Mainnet minimum 170210, Testnet minimum 170200.
 pub const NU6_3_PROTOCOL_VERSION: u32 = 170_160;
 pub const NU7_TESTNET_PROTOCOL_VERSION: u32 = 170_180;
 pub const NU7_MAINNET_PROTOCOL_VERSION: u32 = 170_190;
-/// Default protocol version (NU7 Mainnet).
-pub const PROTOCOL_VERSION: u32 = NU7_MAINNET_PROTOCOL_VERSION;
+pub const NU8_TESTNET_PROTOCOL_VERSION: u32 = 170_200;
+pub const NU8_MAINNET_PROTOCOL_VERSION: u32 = 170_210;
+/// Default protocol version (NU8 Mainnet).
+pub const PROTOCOL_VERSION: u32 = NU8_MAINNET_PROTOCOL_VERSION;
 
 /// The current network version identifier.
 pub const MAGIC_TESTNET: [u8; MAGIC_LEN] = [0xfa, 0x1a, 0xf9, 0xbf];
 pub const MAGIC_MAINNET: [u8; MAGIC_LEN] = [0x24, 0xe9, 0x27, 0x64];
 
 /// Version message user agent
-pub const USER_AGENT: &str = "/ZigguratCrawler:0.2.0/";
+pub const USER_AGENT: &str = "/ZigguratCrawler:0.3.0/";
 
 /// NU6.3 / Ironwood activation height (Mainnet).
 pub const NU6_3_MAINNET_ACTIVATION_HEIGHT: i32 = 3_428_143;
@@ -35,9 +38,13 @@ pub const NU6_3_MAINNET_ACTIVATION_HEIGHT: i32 = 3_428_143;
 pub const NU7_MAINNET_ACTIVATION_HEIGHT: i32 = 3_543_405;
 pub const NU7_TESTNET_ACTIVATION_HEIGHT: i32 = 4_465_026;
 
-/// Default advertised start height (NU7 Mainnet activation).
+/// NU8 activation heights (ZIP 280).
+pub const NU8_MAINNET_ACTIVATION_HEIGHT: i32 = 3_685_000;
+pub const NU8_TESTNET_ACTIVATION_HEIGHT: i32 = 4_726_000;
+
+/// Default advertised start height (NU8 Mainnet activation).
 /// Peers treat lower heights as unsynced IBD nodes.
-pub const DEFAULT_START_HEIGHT: i32 = NU7_MAINNET_ACTIVATION_HEIGHT;
+pub const DEFAULT_START_HEIGHT: i32 = NU8_MAINNET_ACTIVATION_HEIGHT;
 
 #[cfg(test)]
 pub const MAGIC: [u8; MAGIC_LEN] = MAGIC_TESTNET;
